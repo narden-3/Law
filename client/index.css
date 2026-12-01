@@ -1,0 +1,128 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  color: #012b58;
+  background: #f4f7f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+
+.nav {
+  height: 72px;
+  padding: 0 max(24px, calc((100vw - 1180px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid #dfe7e2;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav nav { display: flex; gap: 24px; align-items: center; }
+.nav a { text-decoration: none; }
+.logo { font-size: 28px; font-weight: 800; color: #12372a; }
+
+.hero {
+  background: linear-gradient(135deg, #2d417d, rgb(2, 21, 80));
+  color: #fff;
+  padding: 64px 24px 48px;
+  text-align: center;
+}
+.hero h1 { margin: 0 0 12px; font-size: clamp(28px, 5vw, 48px); }
+.hero p { margin: 0 0 28px; color: #d7e5df; }
+.hero .card { max-width: 900px; margin: auto; background: #fff; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px; }
+.card {
+  background: #fff;
+  border: 1px solid #dde7e1;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(18, 55, 42, .06);
+  padding: 20px;
+}
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; gap: 12px; align-items: center; }
+.between { justify-content: space-between; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+.in, textarea.in {
+  width: 100%;
+  border: 1px solid #ccd7d1;
+  border-radius: 10px;
+  background: #fff;
+  color: #005da4;
+  padding: 12px 14px;
+  outline: none;
+}
+.in:focus { border-color: #01407e; box-shadow: 0 0 0 3px rgba(45, 117, 88, .12); }
+.btn {
+  border: 0;
+  border-radius: 10px;
+  background: #001d3f;
+  color: #fff;
+  padding: 11px 16px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn:hover { background: #0136a0; }
+.btn:disabled { opacity: .65; cursor: wait; }
+.btn.alt { background: #edf3ef; color: #022aa3; }
+.btn.alt.sel { background: #d9eadf; box-shadow: inset 0 0 0 2px #27714f; }
+.tag.chip { border: 1px solid #d3dfd8; background: #fff; border-radius: 999px; padding: 8px 14px; }
+.tag.chip.on { background: #d9eadf; border-color: #27714f; }
+
+.muted { color: #6e7e76; }
+.gold { color: #a06a13; }
+.err { color: #b42318; }
+.ok { color: #00569c; }
+
+.lawyer-card { display: flex; flex-direction: column; min-height: 290px; }
+.lawyer-card__top { display: flex; align-items: center; gap: 14px; }
+.lawyer-card h2 { margin: 0 0 5px; }
+.lawyer-card__bio { flex: 1; color: #587065; line-height: 1.7; }
+.lawyer-card__bottom { display: flex; justify-content: space-between; align-items: center; }
+.lawyer-card__bottom span { display: flex; flex-direction: column; }
+.avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #dcebe3;
+  color: #013465;
+  font-size: 22px;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+.avatar.lg { width: 68px; height: 68px; }
+
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; }
+.main { min-width: 0; }
+.side { min-width: 0; }
+.skel { height: 260px; border-radius: 16px; background: linear-gradient(90deg, #e8eee9 25%, #f4f7f5 50%, #e8eee9 75%); background-size: 200% 100%; animation: pulse 1.3s infinite; }
+@keyframes pulse { to { background-position: -200% 0; } }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two { grid-template-columns: 1fr; }
+  .side { order: -1; }
+}
+@media (max-width: 600px) {
+  .nav { height: 64px; padding-inline: 16px; }
+  .nav nav a:first-child { display: none; }
+  .hero { padding: 44px 16px 32px; }
+  .hero .card, .hero .row { align-items: stretch; flex-direction: column; }
+  .wrap { padding: 24px 16px; }
+  .grid { grid-template-columns: 1fr; }
+  .row { flex-wrap: wrap; }
+}
